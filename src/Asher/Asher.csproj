@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RootNamespace>Asher</RootNamespace>
+    <AssemblyName>Asher</AssemblyName>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>Asher.Net</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Asher</Authors>
+    <Company>Asher</Company>
+    <Description>Official .NET SDK for the Asher API — accept stablecoin payments and settle to local currency. Provides typed clients for payment links, invoices, transactions, and customers, plus webhook signature verification.</Description>
+    <PackageTags>asher;payments;stablecoin;crypto;fintech;sdk</PackageTags>
+    <RepositoryUrl>https://github.com/asher-cash/asher-dotnet</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="\" Visible="false" Condition="Exists('../../README.md')" />
+  </ItemGroup>
+
+</Project>
