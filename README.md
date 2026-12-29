@@ -74,6 +74,7 @@ which environment requests operate in — there is no separate environment flag.
 | `client.PaymentLinks` | `ListAsync(options?, ct)` | `GET /v1/payment-links` | `payment_links:read` |
 | | `ListAutoPagingAsync(options?, ct)` | `GET /v1/payment-links` (paged) | `payment_links:read` |
 | | `CreateAsync(options, idempotencyKey?, ct)` | `POST /v1/payment-links` | `payment_links:write` |
+| | `UpdateAsync(id, options, ct)` | `PUT /v1/payment-links/{id}` | `payment_links:write` |
 | | `DeactivateAsync(id, ct)` | `PUT /v1/payment-links/{id}/deactivate` | `payment_links:write` |
 | `client.Invoices` | `ListAsync(options?, ct)` | `GET /v1/invoices` | `invoices:read` |
 | | `ListAutoPagingAsync(options?, ct)` | `GET /v1/invoices` (paged) | `invoices:read` |
@@ -86,7 +87,24 @@ which environment requests operate in — there is no separate environment flag.
 | `client.Customers` | `ListAsync(options?, ct)` | `GET /v1/customers` | `customers:read` |
 | | `ListAutoPagingAsync(options?, ct)` | `GET /v1/customers` (paged) | `customers:read` |
 | | `CreateAsync(options, idempotencyKey?, ct)` | `POST /v1/customers` | `customers:write` |
+| | `UpdateAsync(id, options, ct)` | `PUT /v1/customers/{id}` | `customers:write` |
 | `Webhook` | `Webhook.ConstructEvent(payload, sigHeader, secret, tolerance?)` | — (local verification, no network call) | — |
+
+`PaymentLinks.UpdateAsync` and `Customers.UpdateAsync` replace the record: any field you leave out is
+cleared, so pass the current value of everything you want to keep. The one exception
+is a payment link's `ProductId`, which stays as it is when you leave it out (`0` goes
+back to your default product). A link's amount, asset and currency can't be changed
+after it is created.
+
+```csharp
+await client.Customers.UpdateAsync(customer.Id, new CustomerUpdateOptions
+{
+    Email = customer.Email,
+    Name = customer.Name,
+    Phone = "+2348012345678",
+    Notes = customer.Notes,
+});
+```
 
 Every network-calling method is `async Task<T>` (or `IAsyncEnumerable<T>` for
 auto-paging) and accepts an optional trailing `CancellationToken`.

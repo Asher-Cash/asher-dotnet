@@ -78,6 +78,19 @@ public sealed class CustomerService
         return envelope.Customer;
     }
 
+    /// <summary>
+    /// Replaces a customer's details. Any property left null is cleared, so set
+    /// the current value of everything you want to keep.
+    /// </summary>
+    public async Task<Customer> UpdateAsync(long id, CustomerUpdateOptions options, CancellationToken cancellationToken = default)
+    {
+        var body = await _transport.SendAsync(HttpMethod.Put, $"/v1/customers/{id}", options, null, null, cancellationToken)
+            .ConfigureAwait(false);
+        var envelope = JsonSerializer.Deserialize<SingleEnvelope>(body, AsherJsonOptions.Default)
+            ?? throw new InvalidOperationException("Unexpected empty response body.");
+        return envelope.Customer;
+    }
+
     private sealed record ListEnvelope
     {
         [JsonPropertyName("total")]
