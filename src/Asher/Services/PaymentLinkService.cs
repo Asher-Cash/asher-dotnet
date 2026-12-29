@@ -78,6 +78,21 @@ public sealed class PaymentLinkService
         return envelope.PaymentLink;
     }
 
+    /// <summary>
+    /// Replaces a payment link's details. Any property left null is cleared (a null
+    /// expiry removes it), so set the current value of everything you want to keep.
+    /// The one exception is the product: left null, the link keeps it; 0 goes back to
+    /// your default product. The amount, asset and currency can't be changed.
+    /// </summary>
+    public async Task<PaymentLink> UpdateAsync(long id, PaymentLinkUpdateOptions options, CancellationToken cancellationToken = default)
+    {
+        var body = await _transport.SendAsync(HttpMethod.Put, $"/v1/payment-links/{id}", options, null, null, cancellationToken)
+            .ConfigureAwait(false);
+        var envelope = JsonSerializer.Deserialize<SingleEnvelope>(body, AsherJsonOptions.Default)
+            ?? throw new InvalidOperationException("Unexpected empty response body.");
+        return envelope.PaymentLink;
+    }
+
     /// <summary>Deactivates a payment link. Requires the <c>payment_links:write</c> scope.</summary>
     public async Task<AsherActionResult> DeactivateAsync(long id, CancellationToken cancellationToken = default)
     {
