@@ -28,4 +28,17 @@ public sealed record InvoiceCreateOptions
 
     [JsonPropertyName("customer_email")]
     public string? CustomerEmail { get; init; }
+
+    /// <summary>
+    /// Optional. Amounts are always in your account's currency (e.g. NGN); if sent, this must match it.
+    /// </summary>
+    [JsonPropertyName("currency")]
+    public string? Currency { get; init; }
+
+    /// <summary>
+    /// Which of your products to show at checkout. Omit on create to use your default product, or on
+    /// update to keep the current one; 0 on update goes back to the default.
+    /// </summary>
+    [JsonPropertyName("product_id")]
+    public long? ProductId { get; init; }
 }

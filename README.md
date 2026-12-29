@@ -8,8 +8,12 @@ applications.
 
 ## Install
 
+The package is not on NuGet yet. Until it is, clone the repository next to your project
+and reference it:
+
 ```
-dotnet add package Asher.Net
+git clone https://github.com/Asher-Cash/asher-dotnet.git
+dotnet add reference ./asher-dotnet/src/Asher/Asher.csproj
 ```
 
 Targets `net8.0`. No external dependencies — built entirely on

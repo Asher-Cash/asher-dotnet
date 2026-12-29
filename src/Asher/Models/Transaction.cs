@@ -20,6 +20,12 @@ public sealed record Transaction
     [JsonPropertyName("amount")]
     public double Amount { get; init; }
 
+    /// <summary>
+    /// What actually arrived, in the crypto asset. Can differ from <see cref="Amount"/>.
+    /// </summary>
+    [JsonPropertyName("received_amount")]
+    public double? ReceivedAmount { get; init; }
+
     [JsonPropertyName("asset_id")]
     public string? AssetId { get; init; }
 
@@ -38,7 +44,9 @@ public sealed record Transaction
     [JsonPropertyName("customer_id")]
     public long? CustomerId { get; init; }
 
-    /// <summary>Currently always null server-side — do not rely on this field.</summary>
+    /// <summary>
+    /// Amount in <see cref="LocalCurrency"/>. Null when no local value was recorded.
+    /// </summary>
     [JsonPropertyName("local_amount")]
     public double? LocalAmount { get; init; }
 
@@ -68,4 +76,22 @@ public sealed record Transaction
 
     [JsonPropertyName("created_at")]
     public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
+    /// Naira per coin when converted: the quoted rate until sold, then the sale rate. Null if kept in crypto.
+    /// </summary>
+    [JsonPropertyName("conversion_rate")]
+    public double? ConversionRate { get; init; }
+
+    /// <summary>
+    /// Naira value the payment was converted to.
+    /// </summary>
+    [JsonPropertyName("conversion_ngn")]
+    public double? ConversionNgn { get; init; }
+
+    /// <summary>
+    /// Fee and VAT breakdown. Null on older payments.
+    /// </summary>
+    [JsonPropertyName("fees")]
+    public FeeBreakdown? Fees { get; init; }
 }
