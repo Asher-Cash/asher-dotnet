@@ -23,6 +23,12 @@ public sealed record Event
     public long Created { get; init; }
 
     /// <summary>
+    /// True for real payments, false for test mode.
+    /// </summary>
+    [JsonPropertyName("livemode")]
+    public bool Livemode { get; init; }
+
+    /// <summary>
     /// Event payload — shape varies by <see cref="Type"/>. Deserialize via
     /// <see cref="GetData{T}"/>, or read raw via <see cref="EventData"/> helpers for the
     /// known payment/invoice shape.
@@ -49,6 +55,18 @@ public sealed record EventData
 
     [JsonPropertyName("amount")]
     public double? Amount { get; init; }
+
+    /// <summary>
+    /// What actually arrived, in the crypto asset. Can differ from <see cref="Amount"/>.
+    /// </summary>
+    [JsonPropertyName("received_amount")]
+    public double? ReceivedAmount { get; init; }
+
+    /// <summary>
+    /// How much more than <see cref="Amount"/> arrived; 0 if none.
+    /// </summary>
+    [JsonPropertyName("surplus_amount")]
+    public double? SurplusAmount { get; init; }
 
     [JsonPropertyName("amount_usd")]
     public double? AmountUsd { get; init; }
@@ -82,6 +100,12 @@ public sealed record EventData
 
     [JsonPropertyName("created_at")]
     public DateTimeOffset? CreatedAt { get; init; }
+
+    /// <summary>
+    /// Fee and VAT breakdown. Null on older payments.
+    /// </summary>
+    [JsonPropertyName("fees")]
+    public FeeBreakdown? Fees { get; init; }
 }
 
 /// <summary>The <c>data</c> payload shape for "ping" test events.</summary>

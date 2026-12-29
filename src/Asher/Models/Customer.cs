@@ -23,6 +23,12 @@ public sealed record Customer
     [JsonPropertyName("total_spent")]
     public double TotalSpent { get; init; }
 
+    /// <summary>
+    /// Total in your account's currency. Null when no payment has a local value.
+    /// </summary>
+    [JsonPropertyName("total_spent_local")]
+    public double? TotalSpentLocal { get; init; }
+
     [JsonPropertyName("transaction_count")]
     public int TransactionCount { get; init; }
 

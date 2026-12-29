@@ -65,4 +65,16 @@ public sealed record PaymentLink
 
     [JsonPropertyName("created_at")]
     public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
+    /// The product shown at checkout. Null means your account's default product.
+    /// </summary>
+    [JsonPropertyName("product_id")]
+    public long? ProductId { get; init; }
+
+    /// <summary>
+    /// Name of the product shown at checkout.
+    /// </summary>
+    [JsonPropertyName("product_name")]
+    public string? ProductName { get; init; }
 }

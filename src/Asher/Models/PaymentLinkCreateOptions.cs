@@ -44,4 +44,10 @@ public sealed record PaymentLinkCreateOptions
 
     [JsonPropertyName("is_recurring")]
     public bool? IsRecurring { get; init; }
+
+    /// <summary>
+    /// Which of your products to show at checkout. Omit to use your default product.
+    /// </summary>
+    [JsonPropertyName("product_id")]
+    public long? ProductId { get; init; }
 }
